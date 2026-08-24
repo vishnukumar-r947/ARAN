@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Shield, Bell, Moon, Sun, Globe, Search, User, LogOut, ChevronDown, Wrench, AlertTriangle } from 'lucide-react';
+import { Shield, Bell, Moon, Sun, Globe, Search, User, LogOut, ChevronDown, Wrench, AlertTriangle, Menu } from 'lucide-react';
 import { useAuth, OWNER_ROBOT_AVATAR } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useMachineData } from '../../context/MachineDataContext';
 
-export default function Navbar({ onOpenNotifications, onNavigate }) {
+export default function Navbar({ onOpenNotifications, onNavigate, onOpenMobileSidebar }) {
   const { user, isOwner, logout } = useAuth();
   const { theme, toggleTheme, isDark } = useTheme();
   const { currentLang, setLanguage, languages, activeLanguageObj, t } = useLanguage();
@@ -48,33 +48,55 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '0 1.5rem',
+      padding: '0 1rem',
       boxShadow: 'var(--shadow-sm)'
     }}>
-      {/* Brand & Tagline */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        <div 
-          onClick={() => onNavigate(isOwner ? 'dashboard' : 'maintenance')} 
-          style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer' }}
-        >
-          <div style={{
+      {/* Left: Mobile Hamburger Menu & Brand Tagline */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        {/* Mobile Hamburger Menu Button (Visible only on < 768px) */}
+        <button
+          onClick={onOpenMobileSidebar}
+          className="mobile-only"
+          title="Open Navigation Menu"
+          style={{
             width: '36px',
             height: '36px',
+            borderRadius: '8px',
+            backgroundColor: 'var(--bg-surface-subtle)',
+            border: '1px solid var(--border-color)',
+            color: 'var(--text-primary)',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            padding: 0
+          }}
+        >
+          <Menu style={{ width: '1.25rem', height: '1.25rem' }} />
+        </button>
+
+        <div 
+          onClick={() => onNavigate(isOwner ? 'dashboard' : 'maintenance')} 
+          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}
+        >
+          <div style={{
+            width: '34px',
+            height: '34px',
             borderRadius: '8px',
             backgroundColor: 'var(--color-primary)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 0 12px rgba(2, 132, 199, 0.4)'
+            boxShadow: '0 0 10px rgba(2, 132, 199, 0.4)',
+            flexShrink: 0
           }}>
-            <Shield style={{ width: '1.25rem', height: '1.25rem' }} />
+            <Shield style={{ width: '1.15rem', height: '1.15rem' }} />
           </div>
           <div>
-            <h1 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
               {t('brandName', 'ARAN')}
             </h1>
-            <p style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <p style={{ fontSize: '0.625rem', fontWeight: 600, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
               {t('tagline', 'Predict. Protect. Prevent.')}
             </p>
           </div>
@@ -86,7 +108,7 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
         </span>
       </div>
 
-      {/* Center Search Bar */}
+      {/* Center Search Bar (Desktop only) */}
       <div style={{ position: 'relative', width: '320px', display: 'none' }} className="md:block">
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
           <Search style={{ position: 'absolute', left: '0.75rem', width: '1rem', height: '1rem', color: 'var(--text-muted)' }} />
@@ -153,7 +175,7 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
       </div>
 
       {/* Right Action Icons & User Control */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
         
         {/* Language Selector Dropdown */}
         <div style={{ position: 'relative' }}>
@@ -162,20 +184,22 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.4rem 0.65rem',
+              gap: '0.3rem',
+              padding: '0.35rem 0.55rem',
               borderRadius: '8px',
               backgroundColor: 'var(--bg-surface-subtle)',
               border: '1px solid var(--border-color)',
               color: 'var(--text-primary)',
-              fontSize: '0.8125rem',
-              fontWeight: 500,
+              fontSize: '0.75rem',
+              fontWeight: 600,
               cursor: 'pointer'
             }}
           >
-            <Globe style={{ width: '1rem', height: '1rem', color: 'var(--color-primary)' }} />
-            <span>{activeLanguageObj.nativeName}</span>
-            <ChevronDown style={{ width: '0.85rem', height: '0.85rem', color: 'var(--text-muted)' }} />
+            <Globe style={{ width: '0.9rem', height: '0.9rem', color: 'var(--color-primary)', flexShrink: 0 }} />
+            <span style={{ maxWidth: '65px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {activeLanguageObj.nativeName}
+            </span>
+            <ChevronDown style={{ width: '0.75rem', height: '0.75rem', color: 'var(--text-muted)' }} />
           </button>
 
           {langMenuOpen && (
@@ -232,8 +256,8 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
           onClick={toggleTheme}
           title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
           style={{
-            width: '36px',
-            height: '36px',
+            width: '34px',
+            height: '34px',
             borderRadius: '8px',
             backgroundColor: 'var(--bg-surface-subtle)',
             border: '1px solid var(--border-color)',
@@ -242,13 +266,14 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            transition: 'all 0.15s ease'
+            transition: 'all 0.15s ease',
+            flexShrink: 0
           }}
         >
           {isDark ? (
-            <Sun style={{ width: '1.1rem', height: '1.1rem', color: '#f59e0b' }} />
+            <Sun style={{ width: '1rem', height: '1rem', color: '#f59e0b' }} />
           ) : (
-            <Moon style={{ width: '1.1rem', height: '1.1rem', color: '#0284c7' }} />
+            <Moon style={{ width: '1rem', height: '1rem', color: '#0284c7' }} />
           )}
         </button>
 
@@ -256,8 +281,8 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
         <button
           onClick={onOpenNotifications}
           style={{
-            width: '36px',
-            height: '36px',
+            width: '34px',
+            height: '34px',
             borderRadius: '8px',
             backgroundColor: 'var(--bg-surface-subtle)',
             border: '1px solid var(--border-color)',
@@ -266,10 +291,11 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            position: 'relative'
+            position: 'relative',
+            flexShrink: 0
           }}
         >
-          <Bell style={{ width: '1.1rem', height: '1.1rem', color: activeAlerts.length > 0 ? 'var(--color-critical)' : 'var(--text-secondary)' }} />
+          <Bell style={{ width: '1rem', height: '1rem', color: activeAlerts.length > 0 ? 'var(--color-critical)' : 'var(--text-secondary)' }} />
           {activeAlerts.length > 0 && (
             <span style={{
               position: 'absolute',
@@ -291,18 +317,19 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.6rem',
-              padding: '0.3rem 0.6rem',
+              gap: '0.4rem',
+              padding: '0.25rem 0.5rem',
               borderRadius: '9999px',
               backgroundColor: 'var(--bg-surface-subtle)',
               border: '1px solid var(--border-color)',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              flexShrink: 0
             }}
           >
             <img
               src={user?.avatar || (isOwner ? OWNER_ROBOT_AVATAR : 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80')}
               alt={user?.name}
-              style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }}
+              style={{ width: '26px', height: '26px', borderRadius: '50%', objectFit: 'cover' }}
             />
             <div style={{ textAlign: 'left', display: 'none' }} className="sm:block">
               <p style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
@@ -403,3 +430,4 @@ export default function Navbar({ onOpenNotifications, onNavigate }) {
     </header>
   );
 }
+

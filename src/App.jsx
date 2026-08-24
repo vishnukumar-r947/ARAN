@@ -23,6 +23,7 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState('dashboard');
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [activeModalEvent, setActiveModalEvent] = useState(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   // 1. If intro not completed, show 3-second 3D Intro Splash
   if (!hasCompletedIntro) {
@@ -40,11 +41,12 @@ export default function App() {
 
   const navigateTo = (route) => {
     setCurrentRoute(route);
+    setMobileSidebarOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-main)', position: 'relative' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-main)', position: 'relative', width: '100%', maxWidth: '100%', overflowX: 'hidden' }}>
       {/* Global 3D Industrial Factory Background */}
       <IndustrialBackground3D />
       
@@ -52,26 +54,22 @@ export default function App() {
       <Navbar
         onOpenNotifications={() => setNotificationsOpen(true)}
         onNavigate={navigateTo}
+        onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
       />
 
       {/* Main Layout Body */}
-      <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - var(--header-height))', position: 'relative', zIndex: 1 }}>
+      <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - var(--header-height))', position: 'relative', zIndex: 1, width: '100%', maxWidth: '100%' }}>
         
         {/* Sidebar Navigation */}
         <Sidebar
           currentRoute={currentRoute}
           onNavigate={navigateTo}
+          isMobileOpen={mobileSidebarOpen}
+          onCloseMobile={() => setMobileSidebarOpen(false)}
         />
 
         {/* Dynamic Page Content */}
-        <main style={{
-          flex: 1,
-          padding: '1.5rem 2rem',
-          maxWidth: '1440px',
-          margin: '0 auto',
-          width: '100%',
-          minHeight: '100%'
-        }}>
+        <main className="page-container">
           {isUnauthorized ? (
             <AccessDenied onNavigate={navigateTo} />
           ) : currentRoute === 'dashboard' ? (
@@ -115,3 +113,4 @@ export default function App() {
     </div>
   );
 }
+

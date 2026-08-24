@@ -391,7 +391,7 @@ export default function IntroGuardian3D({ onComplete }) {
       }}>
         {/* Brand Name */}
         <h1 style={{
-          fontSize: '3.75rem',
+          fontSize: 'clamp(2.2rem, 8vw, 3.75rem)',
           fontWeight: 900,
           letterSpacing: '-0.02em',
           lineHeight: 1.0,
@@ -407,45 +407,45 @@ export default function IntroGuardian3D({ onComplete }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '0.75rem',
+          gap: '0.5rem',
           flexWrap: 'wrap',
           margin: '0.75rem 0 1rem 0'
         }}>
           <span style={{
-            padding: '0.4rem 1rem',
+            padding: '0.35rem 0.75rem',
             borderRadius: '8px',
             backgroundColor: 'rgba(2, 132, 199, 0.25)',
             border: '1px solid #38bdf8',
-            fontSize: '1.125rem',
+            fontSize: 'clamp(0.8125rem, 3.5vw, 1.125rem)',
             fontWeight: 900,
             color: '#38bdf8',
-            letterSpacing: '0.12em',
+            letterSpacing: '0.1em',
             textShadow: '0 0 10px rgba(56, 189, 248, 0.8)'
           }}>
             PREDICT.
           </span>
           <span style={{
-            padding: '0.4rem 1rem',
+            padding: '0.35rem 0.75rem',
             borderRadius: '8px',
             backgroundColor: 'rgba(16, 185, 129, 0.25)',
             border: '1px solid #10b981',
-            fontSize: '1.125rem',
+            fontSize: 'clamp(0.8125rem, 3.5vw, 1.125rem)',
             fontWeight: 900,
             color: '#10b981',
-            letterSpacing: '0.12em',
+            letterSpacing: '0.1em',
             textShadow: '0 0 12px rgba(16, 185, 129, 0.9)'
           }}>
             PROTECT.
           </span>
           <span style={{
-            padding: '0.4rem 1rem',
+            padding: '0.35rem 0.75rem',
             borderRadius: '8px',
             backgroundColor: 'rgba(245, 158, 11, 0.25)',
             border: '1px solid #f59e0b',
-            fontSize: '1.125rem',
+            fontSize: 'clamp(0.8125rem, 3.5vw, 1.125rem)',
             fontWeight: 900,
             color: '#f59e0b',
-            letterSpacing: '0.12em',
+            letterSpacing: '0.1em',
             textShadow: '0 0 10px rgba(245, 158, 11, 0.8)'
           }}>
             PREVENT.
@@ -454,7 +454,7 @@ export default function IntroGuardian3D({ onComplete }) {
 
         {/* Subtitle */}
         <p style={{
-          fontSize: '0.9375rem',
+          fontSize: '0.875rem',
           color: '#cbd5e1',
           maxWidth: '580px',
           margin: '0 auto 1.25rem auto',
@@ -469,9 +469,9 @@ export default function IntroGuardian3D({ onComplete }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '1.25rem',
+          gap: '0.75rem',
           color: '#e2e8f0',
-          fontSize: '0.8125rem',
+          fontSize: '0.75rem',
           fontWeight: 600,
           flexWrap: 'wrap'
         }}>
@@ -490,13 +490,14 @@ export default function IntroGuardian3D({ onComplete }) {
         zIndex: 20,
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'flex-end',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
         width: '100%',
         maxWidth: '1200px',
-        gap: '1rem'
+        gap: '0.75rem'
       }}>
-        <span style={{ fontSize: '0.875rem', color: '#94a3b8', fontWeight: 500 }}>
-          Entering Industrial Portal in <strong style={{ color: '#38bdf8' }}>{secondsRemaining}s</strong>
+        <span style={{ fontSize: '0.8125rem', color: '#94a3b8', fontWeight: 500 }}>
+          Entering Portal in <strong style={{ color: '#38bdf8' }}>{secondsRemaining}s</strong>
         </span>
         <button
           onClick={onComplete}
@@ -504,12 +505,12 @@ export default function IntroGuardian3D({ onComplete }) {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.5rem',
-            padding: '0.6rem 1.25rem',
+            padding: '0.55rem 1.1rem',
             backgroundColor: 'var(--color-primary, #0284c7)',
             border: '1px solid rgba(56, 189, 248, 0.6)',
             borderRadius: '8px',
             color: '#ffffff',
-            fontSize: '0.875rem',
+            fontSize: '0.8125rem',
             fontWeight: 700,
             cursor: 'pointer',
             transition: 'all 0.2s ease',
@@ -522,7 +523,7 @@ export default function IntroGuardian3D({ onComplete }) {
             e.currentTarget.style.backgroundColor = 'var(--color-primary, #0284c7)';
           }}
         >
-          Skip to Portal <ArrowRight style={{ width: '1rem', height: '1rem' }} />
+          Skip to Portal <ArrowRight style={{ width: '0.95rem', height: '0.95rem' }} />
         </button>
       </div>
     </div>

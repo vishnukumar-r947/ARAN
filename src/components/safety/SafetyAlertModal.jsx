@@ -20,12 +20,13 @@ export default function SafetyAlertModal({ event, onClose, onAcknowledge, onReso
         position: 'relative',
         width: '100%',
         maxWidth: '540px',
+        maxHeight: '90vh',
         backgroundColor: 'var(--bg-surface)',
         border: '1px solid var(--color-critical-border)',
         borderRadius: '12px',
         boxShadow: 'var(--shadow-lg)',
         zIndex: 10000,
-        overflow: 'hidden'
+        overflowY: 'auto'
       }}>
         {/* Header */}
         <div style={{
@@ -34,12 +35,14 @@ export default function SafetyAlertModal({ event, onClose, onAcknowledge, onReso
           borderBottom: '1px solid var(--color-critical-border)',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between'
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.5rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--color-critical)' }}>
-            <ShieldAlert style={{ width: '1.5rem', height: '1.5rem' }} />
+            <ShieldAlert style={{ width: '1.5rem', height: '1.5rem', flexShrink: 0 }} />
             <div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <h3 style={{ fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 {t('safetyAlertTitle', 'WORKPLACE SAFETY VIOLATION DETECTED')}
               </h3>
               <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
@@ -48,7 +51,7 @@ export default function SafetyAlertModal({ event, onClose, onAcknowledge, onReso
             </div>
           </div>
 
-          <button onClick={onClose} style={{ border: 'none', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer' }}>
+          <button onClick={onClose} style={{ border: 'none', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
             <X style={{ width: '1.25rem', height: '1.25rem' }} />
           </button>
         </div>
@@ -57,15 +60,15 @@ export default function SafetyAlertModal({ event, onClose, onAcknowledge, onReso
         <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           
           {/* Worker Snapshot & Details */}
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <img
               src={event.snapshotUrl}
               alt="Snapshot"
-              style={{ width: '90px', height: '90px', borderRadius: '8px', objectFit: 'cover', border: '1px solid var(--border-color)' }}
+              style={{ width: '80px', height: '80px', borderRadius: '8px', objectFit: 'cover', border: '1px solid var(--border-color)' }}
             />
             <div>
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Worker In Violation</span>
-              <h4 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {event.workerName} ({event.workerId})
               </h4>
               <p style={{ fontSize: '0.8125rem', color: 'var(--color-critical)', fontWeight: 600, marginTop: '0.2rem' }}>
@@ -88,7 +91,7 @@ export default function SafetyAlertModal({ event, onClose, onAcknowledge, onReso
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', marginTop: '0.5rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => onAcknowledge(event.id)}
               className="sentinel-btn-secondary"
@@ -99,10 +102,10 @@ export default function SafetyAlertModal({ event, onClose, onAcknowledge, onReso
             <button
               onClick={() => onResolve(event.id)}
               className="sentinel-btn-primary"
-              style={{ backgroundColor: 'var(--color-healthy)' }}
+              style={{ backgroundColor: '#10b981' }}
             >
               <CheckCircle2 style={{ width: '1rem', height: '1rem' }} />
-              {t('markResolved', 'Mark Resolved')}
+              {t('resolveAlert', 'Resolve & Clear Violation')}
             </button>
           </div>
         </div>

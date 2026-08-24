@@ -926,7 +926,8 @@ export default function MachineModelViewer3D({ machine, onSelectComponent, selec
     <div style={{
       position: 'relative',
       width: '100%',
-      height: '460px',
+      height: 'clamp(320px, 45vw, 460px)',
+      minHeight: '300px',
       borderRadius: '12px',
       overflow: 'hidden',
       backgroundColor: isDark ? '#070b14' : '#f1f5f9',
@@ -937,12 +938,12 @@ export default function MachineModelViewer3D({ machine, onSelectComponent, selec
       <div ref={mountRef} style={{ width: '100%', height: '100%' }} />
 
       {/* Top Overlay Badge & Telemetry */}
-      <div style={{ position: 'absolute', top: '1rem', left: '1rem', display: 'flex', alignItems: 'center', gap: '0.6rem', zIndex: 10, flexWrap: 'wrap' }}>
+      <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', right: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', zIndex: 10, flexWrap: 'wrap' }}>
         <div style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: '0.4rem',
-          padding: '0.35rem 0.85rem',
+          padding: '0.3rem 0.65rem',
           borderRadius: '9999px',
           backgroundColor: 'rgba(2, 132, 199, 0.18)',
           border: '1px solid rgba(56, 189, 248, 0.45)',
@@ -953,58 +954,58 @@ export default function MachineModelViewer3D({ machine, onSelectComponent, selec
           boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
         }}>
           <Sparkles style={{ width: '0.85rem', height: '0.85rem' }} />
-          Interactive 360° Digital Twin • {machine.id}
+          360° Twin • {machine.id}
         </div>
 
         <div style={{
-          padding: '0.3rem 0.65rem',
+          padding: '0.25rem 0.55rem',
           borderRadius: '6px',
           backgroundColor: isDark ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.9)',
           border: '1px solid var(--border-color)',
           color: 'var(--text-secondary)',
-          fontSize: '0.75rem',
+          fontSize: '0.7rem',
           fontWeight: 600
         }}>
-          Type: <strong>{machine.type}</strong>
+          {machine.type}
         </div>
 
         {hoveredComponent && (
           <div style={{
-            padding: '0.3rem 0.75rem',
+            padding: '0.25rem 0.6rem',
             borderRadius: '6px',
             backgroundColor: 'rgba(15, 23, 42, 0.9)',
             color: '#38bdf8',
-            fontSize: '0.75rem',
+            fontSize: '0.7rem',
             fontWeight: 600,
             border: '1px solid rgba(56, 189, 248, 0.3)',
             backdropFilter: 'blur(8px)'
           }}>
-            Inspecting: {hoveredComponent}
+            {hoveredComponent}
           </div>
         )}
       </div>
 
       {/* 3D Controls Bar */}
-      <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', zIndex: 10, flexWrap: 'wrap' }}>
+      <div style={{ position: 'absolute', bottom: '0.75rem', left: '0.75rem', right: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.35rem', zIndex: 10, flexWrap: 'wrap' }}>
         <button
           onClick={() => setAutoRotate(!autoRotate)}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.35rem',
-            padding: '0.45rem 0.8rem',
+            gap: '0.3rem',
+            padding: '0.35rem 0.65rem',
             backgroundColor: autoRotate ? 'var(--color-primary)' : 'var(--bg-surface)',
             color: autoRotate ? '#ffffff' : 'var(--text-primary)',
             border: '1px solid var(--border-color)',
-            borderRadius: '8px',
-            fontSize: '0.75rem',
+            borderRadius: '6px',
+            fontSize: '0.7rem',
             fontWeight: 600,
             cursor: 'pointer',
             boxShadow: 'var(--shadow-sm)',
             transition: 'all 0.15s ease'
           }}
         >
-          <RotateCw style={{ width: '0.85rem', height: '0.85rem' }} /> {autoRotate ? 'Auto-Spin ON' : 'Spin OFF'}
+          <RotateCw style={{ width: '0.75rem', height: '0.75rem' }} /> {autoRotate ? 'Spin ON' : 'Spin OFF'}
         </button>
 
         <button
@@ -1012,20 +1013,20 @@ export default function MachineModelViewer3D({ machine, onSelectComponent, selec
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.35rem',
-            padding: '0.45rem 0.8rem',
+            gap: '0.3rem',
+            padding: '0.35rem 0.65rem',
             backgroundColor: exploded ? 'var(--color-primary)' : 'var(--bg-surface)',
             color: exploded ? '#ffffff' : 'var(--text-primary)',
             border: '1px solid var(--border-color)',
-            borderRadius: '8px',
-            fontSize: '0.75rem',
+            borderRadius: '6px',
+            fontSize: '0.7rem',
             fontWeight: 600,
             cursor: 'pointer',
             boxShadow: 'var(--shadow-sm)',
             transition: 'all 0.15s ease'
           }}
         >
-          <Layers style={{ width: '0.85rem', height: '0.85rem' }} /> {exploded ? 'Assembled View' : 'Explode Parts'}
+          <Layers style={{ width: '0.75rem', height: '0.75rem' }} /> {exploded ? 'Assembled' : 'Explode'}
         </button>
 
         <button
@@ -1033,20 +1034,20 @@ export default function MachineModelViewer3D({ machine, onSelectComponent, selec
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.35rem',
-            padding: '0.45rem 0.8rem',
+            gap: '0.3rem',
+            padding: '0.35rem 0.65rem',
             backgroundColor: xray ? 'var(--color-primary)' : 'var(--bg-surface)',
             color: xray ? '#ffffff' : 'var(--text-primary)',
             border: '1px solid var(--border-color)',
-            borderRadius: '8px',
-            fontSize: '0.75rem',
+            borderRadius: '6px',
+            fontSize: '0.7rem',
             fontWeight: 600,
             cursor: 'pointer',
             boxShadow: 'var(--shadow-sm)',
             transition: 'all 0.15s ease'
           }}
         >
-          <Eye style={{ width: '0.85rem', height: '0.85rem' }} /> {xray ? 'Solid Surface' : 'X-Ray Wireframe'}
+          <Eye style={{ width: '0.75rem', height: '0.75rem' }} /> {xray ? 'Solid' : 'X-Ray'}
         </button>
 
         <button
@@ -1054,34 +1055,34 @@ export default function MachineModelViewer3D({ machine, onSelectComponent, selec
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.35rem',
-            padding: '0.45rem 0.8rem',
+            gap: '0.3rem',
+            padding: '0.35rem 0.65rem',
             backgroundColor: 'var(--bg-surface)',
             color: 'var(--text-primary)',
             border: '1px solid var(--border-color)',
-            borderRadius: '8px',
-            fontSize: '0.75rem',
+            borderRadius: '6px',
+            fontSize: '0.7rem',
             fontWeight: 600,
             cursor: 'pointer',
             boxShadow: 'var(--shadow-sm)',
             transition: 'all 0.15s ease'
           }}
         >
-          <RefreshCw style={{ width: '0.85rem', height: '0.85rem' }} /> Reset View
+          <RefreshCw style={{ width: '0.75rem', height: '0.75rem' }} /> Reset
         </button>
       </div>
 
-      {/* 360 Hint Pill */}
-      <div style={{
+      {/* 360 Hint Pill (Desktop only) */}
+      <div className="desktop-only" style={{
         position: 'absolute',
-        bottom: '1rem',
-        right: '1rem',
+        bottom: '0.75rem',
+        right: '0.75rem',
         color: 'var(--text-muted)',
-        fontSize: '0.75rem',
+        fontSize: '0.7rem',
         zIndex: 10,
         pointerEvents: 'none',
         backgroundColor: isDark ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.9)',
-        padding: '0.35rem 0.75rem',
+        padding: '0.3rem 0.65rem',
         borderRadius: '6px',
         border: '1px solid var(--border-color)',
         backdropFilter: 'blur(6px)'

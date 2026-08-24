@@ -24,6 +24,7 @@ export default function NotificationDrawer({ isOpen, onClose, onSelectAlert, onN
       <div style={{
         position: 'relative',
         width: '380px',
+        maxWidth: '85vw',
         height: '100%',
         backgroundColor: 'var(--bg-surface)',
         borderLeft: '1px solid var(--border-color)',

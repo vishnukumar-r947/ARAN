@@ -75,7 +75,7 @@ export default function OwnerDashboard({ onNavigate }) {
       </div>
 
       {/* 6 Key Stat KPI Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: '0.75rem' }}>
         <StatCard
           title={t('totalMachines', 'Total Machines')}
           value={stats.totalMachines}
@@ -134,11 +134,11 @@ export default function OwnerDashboard({ onNavigate }) {
       </div>
 
       {/* Middle Row: Overall Plant Health Gauge + Machine Status Grid Preview */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem' }}>
         
         {/* Plant Health Index & Sentry Status */}
-        <div className="sentinel-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+        <div className="sentinel-card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               {t('factoryHealthIndex', 'Overall Plant Health')}
             </h3>
@@ -147,7 +147,7 @@ export default function OwnerDashboard({ onNavigate }) {
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '1rem 0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '1rem 0', flexWrap: 'wrap', gap: '1rem' }}>
             <HealthGauge score={stats.plantHealthScore} size={130} label="Plant Aggregate Score" />
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               <div>
@@ -161,15 +161,15 @@ export default function OwnerDashboard({ onNavigate }) {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '0.85rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+          <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '0.85rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', flexWrap: 'wrap', gap: '0.4rem' }}>
             <span>Telemetry baseline: ISO 10816-3</span>
             <span>Next audit: In 4 days</span>
           </div>
         </div>
 
         {/* Live Machine Health Matrix */}
-        <div className="sentinel-card" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+        <div className="sentinel-card" style={{ padding: '1.25rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               Critical & Warning Machine Sentry
             </h3>
@@ -195,7 +195,9 @@ export default function OwnerDashboard({ onNavigate }) {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  transition: 'all 0.15s ease'
+                  transition: 'all 0.15s ease',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem'
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-primary)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
@@ -227,7 +229,7 @@ export default function OwnerDashboard({ onNavigate }) {
         <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
           Factory Telemetry Live Trends
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
           <TelemetryChart
             title="CNC Bay Vibration Index"
             value={4.85}
@@ -264,7 +266,7 @@ export default function OwnerDashboard({ onNavigate }) {
       </div>
 
       {/* Bottom 2 Columns: Recent Safety Alerts + Maintenance Pipeline */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem' }}>
         
         {/* Worker Safety Feed */}
         <div className="sentinel-card" style={{ padding: '1.25rem' }}>

@@ -104,10 +104,10 @@ export default function SettingsPage() {
       )}
 
       {/* Main Settings Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '240px minmax(0, 1fr)', gap: '1.5rem' }}>
+      <div className="responsive-grid-settings">
         
-        {/* Left Tabs */}
-        <div className="sentinel-card" style={{ padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', height: 'fit-content' }}>
+        {/* Left Tabs (Desktop vertical sidebar / Mobile horizontal scroll bar) */}
+        <div className="sentinel-card" style={{ padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', height: 'fit-content', overflowX: 'auto' }}>
           {[
             { id: 'profile', label: t('tabProfile', 'Profile & Plant'), icon: User },
             { id: 'security', label: t('tabSecurity', 'Security & 2FA'), icon: Shield },
@@ -121,6 +121,7 @@ export default function SettingsPage() {
             return (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => setActiveTab(tab.id)}
                 style={{
                   display: 'flex',
@@ -135,10 +136,11 @@ export default function SettingsPage() {
                   fontSize: '0.8125rem',
                   cursor: 'pointer',
                   textAlign: 'left',
-                  transition: 'all 0.15s ease'
+                  transition: 'all 0.15s ease',
+                  whiteSpace: 'nowrap'
                 }}
               >
-                <Icon style={{ width: '1rem', height: '1rem' }} />
+                <Icon style={{ width: '1rem', height: '1rem', flexShrink: 0 }} />
                 {tab.label}
               </button>
             );
@@ -146,7 +148,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Right Settings Panel */}
-        <form onSubmit={handleSave} className="sentinel-card" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <form onSubmit={handleSave} className="sentinel-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0 }}>
           
           {/* Profile Tab */}
           {activeTab === 'profile' && (
@@ -160,15 +162,17 @@ export default function SettingsPage() {
                 padding: '1.25rem',
                 borderRadius: '12px',
                 backgroundColor: 'var(--bg-surface-subtle)',
-                border: '1px solid var(--border-color)'
+                border: '1px solid var(--border-color)',
+                flexWrap: 'wrap',
+                gap: '1rem'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                   <img
                     src={user?.avatar}
                     alt={user?.name}
                     style={{
-                      width: '64px',
-                      height: '64px',
+                      width: '56px',
+                      height: '56px',
                       borderRadius: '50%',
                       objectFit: 'cover',
                       border: '3px solid var(--color-primary)',
@@ -176,7 +180,7 @@ export default function SettingsPage() {
                     }}
                   />
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.2 }}>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.2 }}>
                       {user?.name}
                     </h3>
                     <p style={{ fontSize: '0.8125rem', color: 'var(--color-primary)', fontWeight: 600, marginTop: '0.2rem' }}>
@@ -198,7 +202,7 @@ export default function SettingsPage() {
                     Edit Profile
                   </button>
                 ) : (
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={handleCancelEdit}
@@ -260,7 +264,7 @@ export default function SettingsPage() {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="responsive-form-2col">
                 <div>
                   <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                     Full User Name
@@ -289,7 +293,7 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="responsive-form-2col">
                 <div>
                   <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                     Account Email Address

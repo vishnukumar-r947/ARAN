@@ -53,7 +53,7 @@ export default function LoginPage({ onLoginSuccess }) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '1.5rem',
+      padding: '1rem 0.75rem',
       position: 'relative'
     }}>
       {/* Background Industrial Subtle Pattern */}
@@ -70,7 +70,7 @@ export default function LoginPage({ onLoginSuccess }) {
       <div className="sentinel-card" style={{
         width: '100%',
         maxWidth: '460px',
-        padding: '2.25rem',
+        padding: '1.5rem 1.25rem',
         position: 'relative',
         zIndex: 10,
         backgroundColor: 'var(--bg-surface)',
@@ -78,26 +78,26 @@ export default function LoginPage({ onLoginSuccess }) {
       }}>
         
         {/* Brand Header */}
-        <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
           <div style={{
-            width: '48px',
-            height: '48px',
+            width: '44px',
+            height: '44px',
             borderRadius: '12px',
             backgroundColor: 'var(--color-primary)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            margin: '0 auto 1rem auto',
-            boxShadow: '0 0 20px rgba(2, 132, 199, 0.4)'
+            margin: '0 auto 0.75rem auto',
+            boxShadow: '0 0 16px rgba(2, 132, 199, 0.4)'
           }}>
-            <Shield style={{ width: '1.75rem', height: '1.75rem' }} />
+            <Shield style={{ width: '1.5rem', height: '1.5rem' }} />
           </div>
 
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
+          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
             {t('loginTitle', 'Welcome to ARAN')}
           </h2>
-          <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+          <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
             {t('loginSubtitle', 'Smart Machine Health & Worker Safety Platform')}
           </p>
         </div>
@@ -106,48 +106,50 @@ export default function LoginPage({ onLoginSuccess }) {
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
-          gap: '0.5rem',
+          gap: '0.35rem',
           backgroundColor: 'var(--bg-surface-subtle)',
-          padding: '0.3rem',
+          padding: '0.25rem',
           borderRadius: '10px',
-          marginBottom: '1.5rem'
+          marginBottom: '1.25rem'
         }}>
           <button
             type="button"
             onClick={() => handleRoleChange('owner')}
             style={{
-              padding: '0.6rem 0.5rem',
+              padding: '0.5rem 0.35rem',
               borderRadius: '8px',
               border: 'none',
               backgroundColor: selectedRole === 'owner' ? 'var(--bg-surface)' : 'transparent',
               color: selectedRole === 'owner' ? 'var(--color-primary)' : 'var(--text-secondary)',
               fontWeight: selectedRole === 'owner' ? 700 : 500,
-              fontSize: '0.8125rem',
+              fontSize: '0.75rem',
               cursor: 'pointer',
               boxShadow: selectedRole === 'owner' ? 'var(--shadow-sm)' : 'none',
-              transition: 'all 0.15s ease'
+              transition: 'all 0.15s ease',
+              textAlign: 'center'
             }}
           >
-            {t('roleOwner', 'FACTORY OWNER')}
+            {t('roleOwner', 'OWNER')}
           </button>
 
           <button
             type="button"
             onClick={() => handleRoleChange('manager')}
             style={{
-              padding: '0.6rem 0.5rem',
+              padding: '0.5rem 0.35rem',
               borderRadius: '8px',
               border: 'none',
               backgroundColor: selectedRole === 'manager' ? 'var(--bg-surface)' : 'transparent',
               color: selectedRole === 'manager' ? 'var(--color-accent)' : 'var(--text-secondary)',
               fontWeight: selectedRole === 'manager' ? 700 : 500,
-              fontSize: '0.8125rem',
+              fontSize: '0.75rem',
               cursor: 'pointer',
               boxShadow: selectedRole === 'manager' ? 'var(--shadow-sm)' : 'none',
-              transition: 'all 0.15s ease'
+              transition: 'all 0.15s ease',
+              textAlign: 'center'
             }}
           >
-            {t('roleManager', 'MANAGER / SUPERVISOR')}
+            {t('roleManager', 'SUPERVISOR')}
           </button>
         </div>
 

@@ -79,7 +79,8 @@ export default function CameraMonitoringView({ onTriggerAlertModal }) {
       <div style={{
         position: 'relative',
         width: '100%',
-        height: '440px',
+        height: 'clamp(300px, 45vw, 440px)',
+        minHeight: '280px',
         backgroundColor: '#0f172a',
         borderRadius: '12px',
         overflow: 'hidden',
@@ -708,36 +709,38 @@ export default function CameraMonitoringView({ onTriggerAlertModal }) {
         {/* Bottom CCTV Control Toolbar */}
         <div style={{
           position: 'absolute',
-          bottom: '0.85rem',
-          left: '1rem',
-          right: '1rem',
+          bottom: '0.65rem',
+          left: '0.75rem',
+          right: '0.75rem',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.4rem',
           zIndex: 20
         }}>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button
               onClick={() => setBoundingBoxesVisible(!boundingBoxesVisible)}
               style={{
-                padding: '0.4rem 0.75rem',
+                padding: '0.35rem 0.65rem',
                 backgroundColor: 'rgba(15, 23, 42, 0.85)',
                 color: '#ffffff',
                 border: '1px solid rgba(255, 255, 255, 0.2)',
                 borderRadius: '6px',
-                fontSize: '0.75rem',
+                fontSize: '0.7rem',
                 fontWeight: 600,
                 cursor: 'pointer',
                 backdropFilter: 'blur(6px)'
               }}
             >
-              {boundingBoxesVisible ? 'Hide AI Detection Boxes' : 'Show AI Detection Boxes'}
+              {boundingBoxesVisible ? 'Hide AI Detection' : 'Show AI Detection'}
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ color: '#ffffff', fontSize: '0.75rem', backgroundColor: 'rgba(0,0,0,0.7)', padding: '0.3rem 0.65rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)' }}>
-              Zone Risk: <strong style={{ color: currentZoneObj.riskColor }}>{currentZoneObj.risk}</strong> ({currentZoneObj.type})
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ color: '#ffffff', fontSize: '0.7rem', backgroundColor: 'rgba(0,0,0,0.7)', padding: '0.25rem 0.5rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)' }}>
+              Zone: <strong style={{ color: currentZoneObj.riskColor }}>{currentZoneObj.risk}</strong>
             </div>
           </div>
         </div>

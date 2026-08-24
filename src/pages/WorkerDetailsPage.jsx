@@ -48,28 +48,28 @@ export default function WorkerDetailsPage() {
       </div>
 
       {/* 4 Safety KPI Metrics */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-        <div className="sentinel-card" style={{ padding: '1.125rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: '0.75rem' }}>
+        <div className="sentinel-card" style={{ padding: '1rem' }}>
           <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Workers Present Today</span>
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.25rem' }}>34</h3>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.25rem' }}>34</h3>
           <p style={{ fontSize: '0.7rem', color: '#10b981', marginTop: '0.25rem' }}>100% biometric verified</p>
         </div>
 
-        <div className="sentinel-card" style={{ padding: '1.125rem' }}>
+        <div className="sentinel-card" style={{ padding: '1rem' }}>
           <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Workers on Shift</span>
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--color-primary)', marginTop: '0.25rem' }}>28</h3>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-primary)', marginTop: '0.25rem' }}>28</h3>
           <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Morning Shift (06:00 - 14:30)</p>
         </div>
 
-        <div className="sentinel-card" style={{ padding: '1.125rem' }}>
+        <div className="sentinel-card" style={{ padding: '1rem' }}>
           <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Workers Outside Safe Zone</span>
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ef4444', marginTop: '0.25rem' }}>2</h3>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ef4444', marginTop: '0.25rem' }}>2</h3>
           <p style={{ fontSize: '0.7rem', color: '#ef4444', marginTop: '0.25rem' }}>Chemical & CNC perimeter</p>
         </div>
 
-        <div className="sentinel-card" style={{ padding: '1.125rem' }}>
+        <div className="sentinel-card" style={{ padding: '1rem' }}>
           <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Active Safety Alerts</span>
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f59e0b', marginTop: '0.25rem' }}>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f59e0b', marginTop: '0.25rem' }}>
             {safetyEvents.filter(s => s.status === 'Active').length}
           </h3>
           <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Immediate response requested</p>
@@ -93,7 +93,7 @@ export default function WorkerDetailsPage() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             {/* Shift filter */}
             <div style={{ display: 'flex', gap: '0.25rem', backgroundColor: 'var(--bg-surface-subtle)', padding: '0.25rem', borderRadius: '6px' }}>
               {['All', 'Morning', 'Evening'].map(shift => (
@@ -117,7 +117,7 @@ export default function WorkerDetailsPage() {
             </div>
 
             {/* Search */}
-            <div style={{ position: 'relative', width: '220px' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: '220px' }}>
               <Search style={{ position: 'absolute', left: '0.6rem', top: '50%', transform: 'translateY(-50%)', width: '0.9rem', height: '0.9rem', color: 'var(--text-muted)' }} />
               <input
                 type="text"
@@ -132,7 +132,7 @@ export default function WorkerDetailsPage() {
         </div>
 
         {/* Table */}
-        <div style={{ overflowX: 'auto' }}>
+        <div className="responsive-table-container">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.8125rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-surface-subtle)', color: 'var(--text-secondary)' }}>

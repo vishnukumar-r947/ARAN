@@ -124,7 +124,7 @@ export default function MachineOverviewPage({ onSelectMachine }) {
         </div>
 
         {/* Search Input */}
-        <div style={{ position: 'relative', width: '280px' }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '280px', flex: '1 1 200px' }}>
           <Search style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '1rem', height: '1rem', color: 'var(--text-muted)' }} />
           <input
             type="text"
@@ -139,7 +139,7 @@ export default function MachineOverviewPage({ onSelectMachine }) {
 
       {/* Grid View */}
       {viewMode === 'grid' ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
           {filteredMachines.map(m => (
             <div
               key={m.id}
@@ -215,7 +215,7 @@ export default function MachineOverviewPage({ onSelectMachine }) {
         </div>
       ) : (
         /* Table View */
-        <div className="sentinel-card" style={{ overflowX: 'auto' }}>
+        <div className="sentinel-card responsive-table-container">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.8125rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-surface-subtle)', color: 'var(--text-secondary)' }}>

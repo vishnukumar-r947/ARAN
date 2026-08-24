@@ -104,7 +104,7 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
           <HealthGauge score={selectedMachine.healthScore} size={95} />
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.75rem' }}>
@@ -125,10 +125,10 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
       </div>
 
       {/* 3D Digital Twin Viewer & Interactive Sub-Components */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.8fr) minmax(0, 1.2fr)', gap: '1.5rem' }}>
+      <div className="responsive-grid-details">
         
         {/* 3D Machine Viewer */}
-        <div>
+        <div style={{ minWidth: 0, width: '100%' }}>
           <MachineModelViewer3D
             machine={selectedMachine}
             onSelectComponent={setSelectedComponentId}
@@ -137,7 +137,7 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
         </div>
 
         {/* Interactive Sub-Component Inspector */}
-        <div className="sentinel-card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column' }}>
+        <div className="sentinel-card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', minWidth: 0, width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               Component Health Breakdown
@@ -162,24 +162,32 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
                     border: '1px solid',
                     borderColor: isSelected ? 'var(--color-primary)' : 'var(--border-color)',
                     cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
-                    <span style={{ fontWeight: 700, fontSize: '0.8125rem', color: 'var(--text-primary)' }}>
-                      {comp.name}
-                    </span>
-                    <SeverityBadge severity={comp.status} label={`${comp.status} (${comp.health}%)`} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{
+                      width: '10px',
+                      height: '10px',
+                      borderRadius: '50%',
+                      backgroundColor: comp.status === 'Critical' ? '#ef4444' : comp.status === 'Warning' ? '#f59e0b' : '#10b981'
+                    }} />
+                    <div>
+                      <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: isSelected ? 'var(--color-primary)' : 'var(--text-primary)' }}>
+                        {comp.name}
+                      </span>
+                      <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', marginLeft: '0.35rem' }}>
+                        ({comp.partNumber})
+                      </span>
+                    </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.25rem' }}>
-                    <span>Temp: <strong>{comp.temp}</strong></span>
-                    <span>Vib: <strong>{comp.vib}</strong></span>
-                  </div>
-
-                  <p style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>
-                    {comp.notes}
-                  </p>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: comp.health >= 75 ? '#10b981' : comp.health >= 50 ? '#f59e0b' : '#ef4444' }}>
+                    {comp.health}%
+                  </span>
                 </div>
               );
             })}
@@ -187,15 +195,15 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
         </div>
       </div>
 
-      {/* Machine Problem Analysis Cards (Section 9 Requirement) */}
+      {/* Detected Mechanical & Electrical Issues */}
       <div>
-        <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.85rem' }}>
-          Machine Problem Analysis & Diagnostic Reasons
+        <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
+          Detected Anomalies & Work Order Reasoning
         </h3>
 
-        {selectedMachine.detectedIssues && selectedMachine.detectedIssues.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1rem' }}>
-            {selectedMachine.detectedIssues.map(issue => (
+        {selectedMachine.issues?.length > 0 ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem' }}>
+            {selectedMachine.issues.map(issue => (
               <div
                 key={issue.id}
                 className="sentinel-card"
@@ -256,7 +264,7 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <div style={{ padding: '0.35rem 0.75rem', borderRadius: '6px', backgroundColor: 'var(--color-warning-bg)', border: '1px solid var(--color-warning-border)', color: 'var(--color-warning)', fontSize: '0.75rem', fontWeight: 700 }}>
               Risk: {selectedMachine.aiInsight?.riskPercentage}%
             </div>
@@ -332,7 +340,7 @@ export default function MachineDetailsPage({ onBack, onNavigateToMaintenance }) 
         </div>
 
         {/* Charts Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
           <TelemetryChart
             title="Temperature Sensor"
             value={selectedMachine.sensors.temperature.value}
